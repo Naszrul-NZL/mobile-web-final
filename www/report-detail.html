@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Report - CampusFix</title>
+  <script type="module" src="vendor/ionic/ionic.esm.js"></script>
+  <link rel="stylesheet" href="vendor/ionic/ionic.bundle.css">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    #title { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; margin: 0; overflow-wrap: anywhere; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badges ion-badge { font-size: 14px; padding: 7px 10px; }
+    #description { margin: 0; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+    .facts { margin: 0; }
+    .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .facts dt { flex: none; color: var(--muted); }
+    .facts dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: anywhere; }
+    .facts dd a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+    #advice { margin: 0; }
+    .owner { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .owner ion-button { margin: 0; }
+    .message { display: flex; align-items: center; gap: 8px; }
+    .message p { flex: 1; margin: 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body data-page="reports">
+  <ion-app>
+    <div class="ion-page">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-buttons slot="start">
+            <ion-button href="reports.html" aria-label="Back to reports">
+              <ion-icon slot="icon-only" name="arrow-back" aria-hidden="true"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+          <ion-title>Report</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <div id="content" class="stack">
+          <!-- Loading and error messages -->
+          <div id="message" class="message" role="status" hidden></div>
+
+          <div id="report" class="stack" hidden>
+            <h1 id="title"></h1>
+            <div id="badges" class="badges"></div>
+            <div id="photo" hidden></div>
+            <p id="description"></p>
+            <dl id="facts" class="facts"></dl>
+            <ion-button id="advice" expand="block">Get advice</ion-button>
+            <!-- Only the person who made the report sees these. PHP checks it again. -->
+            <div id="owner" class="owner" hidden>
+              <ion-button id="edit" fill="outline">Edit</ion-button>
+              <ion-button id="delete" fill="outline" color="danger">Delete</ion-button>
+            </div>
+          </div>
+        </div>
+      </ion-content>
+      <ion-footer id="app-nav"></ion-footer>
+    </div>
+  </ion-app>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/pages/report-detail.js"></script>
+</body>
+</html>
