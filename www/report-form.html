@@ -30,6 +30,7 @@
     #report-form h2 { font-size: 18px; margin: 0 0 4px; }
     #report-form p { margin: 0; }
     #report-form ion-button { margin: 0; }
+    #photo-preview { display: block; margin-top: 12px; }
     .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
     .message { display: flex; align-items: center; gap: 8px; }
     .message p { flex: 1; margin: 0; }
@@ -81,7 +82,18 @@
             <ion-select-option value="resolved">Resolved</ion-select-option>
           </ion-select>
 
-          <div id="photo-area"></div>
+          <div id="photo-area">
+            <h2>Photo (optional)</h2>
+            <p id="photo-message" class="muted" role="status">No photo added</p>
+            <img id="photo-preview" class="photo" alt="Photo of the problem" hidden>
+            <div class="buttons">
+              <ion-button id="take-photo" type="button" fill="outline">
+                <ion-icon slot="start" name="camera-outline" aria-hidden="true"></ion-icon>
+                <span id="take-photo-text">Take photo</span>
+              </ion-button>
+              <ion-button id="remove-photo" type="button" fill="clear" color="danger" hidden>Remove</ion-button>
+            </div>
+          </div>
 
           <section id="location-area" hidden>
             <h2>Location (optional)</h2>
@@ -107,6 +119,7 @@
   <script src="js/ui.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/device-location.js"></script>
+  <script src="js/device-camera.js"></script>
   <script src="js/pages/report-form.js"></script>
 </body>
 </html>
