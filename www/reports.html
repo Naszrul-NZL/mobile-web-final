@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reports - CampusFix</title>
+  <script type="module" src="vendor/ionic/ionic.esm.js"></script>
+  <link rel="stylesheet" href="vendor/ionic/ionic.bundle.css">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    .filters { padding: 0 16px 8px; background: #fff; }
+    .filters ion-searchbar {
+      padding: 0 0 8px;
+      --background: var(--field); --border-radius: var(--radius); --box-shadow: none;
+    }
+    .filters ion-segment-button { --padding-start: 4px; --padding-end: 4px; min-width: 0; min-height: 44px; font-size: 13px; letter-spacing: 0; text-transform: none; }
+    .filter-row { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+    .filter-row ion-select { flex: 1; min-width: 0; min-height: 48px; }
+    .filter-row ion-toggle { flex: none; font-size: 14px; }
+    #results { padding-bottom: 88px; } /* room for the + button */
+    #results ion-item { --padding-start: 16px; --inner-padding-end: 16px; }
+    #results ion-label { white-space: normal; margin: 14px 0; }
+    #results h2 { font-size: 17px; font-weight: 800; margin: 0 0 4px; overflow-wrap: anywhere; }
+    #results p { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badges ion-badge { font-size: 12px; padding: 5px 8px; }
+    .message { display: flex; align-items: center; gap: 8px; padding: 16px; }
+    .message p { flex: 1; margin: 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body data-page="reports">
+  <ion-app>
+    <div class="ion-page">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>Reports</ion-title>
+        </ion-toolbar>
+        <div class="filters">
+          <ion-searchbar id="search" debounce="400" maxlength="120" placeholder="Search reports"
+                         aria-label="Search reports"></ion-searchbar>
+          <ion-segment id="status" value="" aria-label="Filter by status">
+            <ion-segment-button value=""><ion-label>All</ion-label></ion-segment-button>
+            <ion-segment-button value="pending"><ion-label>Pending</ion-label></ion-segment-button>
+            <ion-segment-button value="in_progress"><ion-label>In progress</ion-label></ion-segment-button>
+            <ion-segment-button value="resolved"><ion-label>Resolved</ion-label></ion-segment-button>
+          </ion-segment>
+          <div class="filter-row">
+            <ion-select id="category" value="" interface="popover" aria-label="Filter by category">
+              <ion-select-option value="">All categories</ion-select-option>
+              <ion-select-option value="electrical">Electrical</ion-select-option>
+              <ion-select-option value="plumbing">Plumbing</ion-select-option>
+              <ion-select-option value="furniture">Furniture</ion-select-option>
+              <ion-select-option value="network">Network</ion-select-option>
+              <ion-select-option value="cleanliness">Cleanliness</ion-select-option>
+              <ion-select-option value="other">Other</ion-select-option>
+            </ion-select>
+            <ion-toggle id="mine" justify="start" label-placement="start">My reports</ion-toggle>
+          </div>
+        </div>
+      </ion-header>
+      <ion-content>
+        <ion-refresher id="refresher" slot="fixed">
+          <ion-refresher-content></ion-refresher-content>
+        </ion-refresher>
+
+        <!-- Empty and error messages -->
+        <div id="message" role="status" hidden></div>
+        <ion-list id="results" lines="full"></ion-list>
+
+        <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+          <ion-fab-button id="new-report" href="report-form.html" aria-label="New report">
+            <ion-icon name="add" aria-hidden="true"></ion-icon>
+          </ion-fab-button>
+        </ion-fab>
+      </ion-content>
+      <ion-footer id="app-nav"></ion-footer>
+    </div>
+  </ion-app>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/pages/reports.js"></script>
+</body>
+</html>
