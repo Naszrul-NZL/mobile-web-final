@@ -110,22 +110,35 @@ ion-select.select-fill-solid {
   --padding-start: 16px;
   --padding-end: 12px;
 }
-ion-input.input-fill-solid .input-wrapper.input-wrapper {
+ion-input.input-fill-solid.input-fill-solid .input-wrapper.input-wrapper {
   border: 1px solid var(--field-line);
   border-radius: var(--radius);
 }
-ion-input.input-fill-solid.has-focus .input-wrapper.input-wrapper {
+ion-input.input-fill-solid.input-fill-solid.has-focus .input-wrapper.input-wrapper {
   border: 2px solid var(--ion-color-primary);
 }
-ion-input.input-fill-solid.ion-touched.ion-invalid .input-wrapper.input-wrapper {
+ion-input.input-fill-solid.input-fill-solid.ion-touched.ion-invalid .input-wrapper.input-wrapper {
+  border: 2px solid var(--ion-color-danger);
+}
+
+/* The select draws its box in a shadow part, so style that part. */
+ion-select.select-fill-solid {
+  --background: transparent;
+}
+ion-select.select-fill-solid::part(wrapper) {
+  background: var(--field);
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+}
+ion-select.select-fill-solid.ion-touched.ion-invalid::part(wrapper) {
   border: 2px solid var(--ion-color-danger);
 }
 
 /* Light headers, also for pages that set color="primary" on the toolbar. */
 ion-header ion-toolbar,
 ion-header ion-toolbar.ion-color {
-  --ion-color-base: #fff;
-  --ion-color-contrast: #14171c;
+  --ion-color-base: #fff !important;
+  --ion-color-contrast: #14171c !important;
   --background: #fff;
   --color: #14171c;
 }
@@ -174,7 +187,7 @@ a:focus-visible {
   margin-top: -26px;
   background: #fff;
   border-radius: 26px 26px 0 0;
-  box-shadow: 0 -8px 28px rgba(16, 20, 24, 0.12);
+  box-shadow: 0 -12px 20px -12px rgba(16, 20, 24, 0.22);
 }
 
 .page {
