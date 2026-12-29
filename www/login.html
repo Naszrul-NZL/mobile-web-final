@@ -9,11 +9,19 @@
   <link rel="stylesheet" href="css/app.css">
   <style>
     .brand {
-      padding-top: calc(28px + env(safe-area-inset-top));
+      padding-top: calc(36px + env(safe-area-inset-top));
+      padding-bottom: 32px;
+    }
+    .brand h1 {
+      font-size: clamp(44px, 15vw, 56px);
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      font-size: 18px;
     }
     .directory {
       list-style: none;
-      margin: 18px 0 0;
+      margin: 24px 0 0;
       padding: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -21,9 +29,9 @@
     }
     .directory li {
       border-top: 1px solid rgba(255, 255, 255, 0.5);
-      padding: 7px 0;
+      padding: 11px 0;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 17px;
     }
   </style>
 </head>
@@ -44,7 +52,7 @@
           </ul>
         </header>
 
-        <main class="page">
+        <div class="page">
           <form id="login-form" class="stack" novalidate>
             <ion-input id="email" type="email" label="Email" label-placement="stacked"
                        fill="outline" autocomplete="email" inputmode="email"></ion-input>
@@ -59,7 +67,7 @@
             <a href="forgot.html">Forgot password?</a>
             <a href="register.html">Create an account</a>
           </div>
-        </main>
+        </div>
       </ion-content>
     </div>
   </ion-app>
