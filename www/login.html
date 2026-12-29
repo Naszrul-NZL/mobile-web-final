@@ -7,31 +7,72 @@
   <script type="module" src="vendor/ionic/ionic.esm.js"></script>
   <link rel="stylesheet" href="vendor/ionic/ionic.bundle.css">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <style>
-    .brand {
-      padding-top: calc(36px + env(safe-area-inset-top));
-      padding-bottom: 32px;
+    .hero {
+      position: relative;
+      height: clamp(170px, 35vh, 380px);
+      isolation: isolate;
     }
-    .brand h1 {
-      font-size: clamp(44px, 15vw, 56px);
-      letter-spacing: -0.02em;
+    #campus-map {
+      position: absolute;
+      inset: 0;
+      background: #e8e6df;
     }
-    .brand p {
-      font-size: 18px;
-    }
-    .directory {
-      list-style: none;
-      margin: 24px 0 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: 16px;
-    }
-    .directory li {
-      border-top: 1px solid rgba(255, 255, 255, 0.5);
-      padding: 11px 0;
+    .map-note {
+      position: absolute;
+      z-index: 500;
+      top: calc(10px + env(safe-area-inset-top));
+      left: 10px;
+      margin: 0;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #fff;
+      font-size: 12px;
       font-weight: 600;
-      font-size: 17px;
+      color: var(--muted);
+    }
+    /* Keep the OpenStreetMap credit above the sheet. */
+    #campus-map .leaflet-bottom {
+      bottom: 26px;
+    }
+    .pin svg {
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3));
+    }
+    .pin.drop svg {
+      animation: drop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+      animation-delay: inherit;
+    }
+    .pin.pulse::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 30px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--ion-color-danger);
+      opacity: 0;
+      animation: ping 1s ease-out 2;
+      animation-delay: inherit;
+    }
+    @keyframes drop {
+      from { opacity: 0; transform: translateY(-46px); }
+    }
+    @keyframes ping {
+      from { opacity: 0.9; transform: scale(0.5); }
+      to { opacity: 0; transform: scale(3); }
+    }
+    .login-title {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: -0.03em;
+    }
+    .login-lead {
+      margin: 4px 0 16px;
+      line-height: 1.45;
     }
   </style>
 </head>
@@ -39,25 +80,19 @@
   <ion-app>
     <div class="ion-page">
       <ion-content>
-        <header class="plate brand">
-          <h1>CampusFix</h1>
-          <p>Report a broken thing on campus and follow the repair.</p>
-          <ul class="directory" aria-label="What you can report">
-            <li>Electrical</li>
-            <li>Plumbing</li>
-            <li>Furniture</li>
-            <li>Network</li>
-            <li>Cleanliness</li>
-            <li>Other</li>
-          </ul>
-        </header>
+        <div class="hero">
+          <div id="campus-map" aria-hidden="true"></div>
+          <p class="map-note" id="map-note" hidden>Example reports</p>
+        </div>
 
-        <div class="page">
+        <div class="page sheet">
+          <h1 class="login-title">CampusFix</h1>
+          <p class="login-lead muted">Report a broken thing on campus and follow the repair.</p>
           <form id="login-form" class="stack" novalidate>
             <ion-input id="email" type="email" label="Email" label-placement="stacked"
-                       fill="outline" autocomplete="email" inputmode="email"></ion-input>
+                       fill="solid" autocomplete="email" inputmode="email"></ion-input>
             <ion-input id="password" type="password" label="Password" label-placement="stacked"
-                       fill="outline" autocomplete="current-password">
+                       fill="solid" autocomplete="current-password">
               <ion-input-password-toggle slot="end"></ion-input-password-toggle>
             </ion-input>
             <ion-button id="submit" type="submit" expand="block">Log in</ion-button>
@@ -77,5 +112,7 @@
   <script src="js/ui.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/pages/login.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/pages/login-map.js"></script>
 </body>
 </html>
