@@ -9,9 +9,18 @@
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <style>
+    /* The map takes all the height that the form does not use. */
+    .login {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .login .sheet {
+      width: 100%;
+    }
     .hero {
       position: relative;
-      height: clamp(170px, 35vh, 380px);
+      flex: 1 0 170px;
       isolation: isolate;
     }
     #campus-map {
@@ -80,6 +89,7 @@
   <ion-app>
     <div class="ion-page">
       <ion-content>
+        <div class="login">
         <div class="hero">
           <div id="campus-map" aria-hidden="true"></div>
           <p class="map-note" id="map-note" hidden>Example reports</p>
@@ -102,6 +112,7 @@
             <a href="forgot.html">Forgot password?</a>
             <a href="register.html">Create an account</a>
           </div>
+        </div>
         </div>
       </ion-content>
     </div>
