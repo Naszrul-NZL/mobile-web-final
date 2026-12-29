@@ -1,0 +1,16 @@
+{
+  "name": "campusfix",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "vendor": "node scripts/vendor.mjs" },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/camera": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/geolocation": "^9.0.0",
+    "@ionic/core": "9.1.2",
+    "chart.js": "4.6.4",
+    "leaflet": "1.9.4"
+  },
+  "devDependencies": { "@capacitor/cli": "^9.0.0" }
+}

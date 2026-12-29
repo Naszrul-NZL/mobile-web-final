@@ -1,0 +1,16 @@
+# secrets and runtime files: never commit these
+backend/config.php
+backend/storage/sessions/
+backend/uploads/*
+!backend/uploads/.htaccess
+node_modules/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+*.apk
+*.keystore
+*.jks
+.idea/
+.vscode/
+.DS_Store
