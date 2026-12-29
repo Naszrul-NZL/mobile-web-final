@@ -1,34 +1,34 @@
 @font-face {
-  font-family: 'Overpass';
+  font-family: 'Manrope';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 500;
   font-display: swap;
-  src: url('../vendor/overpass/400.woff2') format('woff2');
+  src: url('../vendor/manrope/500.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Overpass';
+  font-family: 'Manrope';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('../vendor/overpass/600.woff2') format('woff2');
+  src: url('../vendor/manrope/600.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Overpass';
+  font-family: 'Manrope';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url('../vendor/overpass/800.woff2') format('woff2');
+  src: url('../vendor/manrope/800.woff2') format('woff2');
 }
 
 :root {
-  --ion-font-family: 'Overpass', system-ui, sans-serif;
+  --ion-font-family: 'Manrope', system-ui, sans-serif;
 
-  --ion-color-primary: #0b4a8f;
-  --ion-color-primary-rgb: 11, 74, 143;
+  --ion-color-primary: #14171c;
+  --ion-color-primary-rgb: 20, 23, 28;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #0a417e;
-  --ion-color-primary-tint: #235c9a;
+  --ion-color-primary-shade: #0f1114;
+  --ion-color-primary-tint: #2c2e33;
 
   --ion-color-success: #146c43;
   --ion-color-success-rgb: 20, 108, 67;
@@ -58,10 +58,12 @@
   --ion-text-color: #14202b;
   --ion-text-color-rgb: 20, 32, 43;
 
-  --line: #c9d2dc;
-  --muted: #4a5a6a;
+  --line: #d5d9df;
+  --muted: #5b6572;
+  --field: #f0f2f5;
+  --field-line: #848d99;
   --space: 16px;
-  --radius: 8px;
+  --radius: 14px;
 }
 
 ::selection {
@@ -97,10 +99,35 @@ ion-item {
   --min-height: 52px;
 }
 
-ion-input.input-fill-outline.input-fill-outline,
-ion-select.select-fill-outline {
+/* Filled fields with a full edge. Use fill="solid" on ion-input and ion-select. */
+ion-input.input-fill-solid.input-fill-solid,
+ion-select.select-fill-solid {
+  --background: var(--field);
+  --border-color: var(--field-line);
   --border-radius: var(--radius);
-  --border-color: #7b8a9a;
+  --border-width: 1px;
+  --highlight-height: 0;
+  --padding-start: 16px;
+  --padding-end: 12px;
+}
+ion-input.input-fill-solid .input-wrapper.input-wrapper {
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius);
+}
+ion-input.input-fill-solid.has-focus .input-wrapper.input-wrapper {
+  border: 2px solid var(--ion-color-primary);
+}
+ion-input.input-fill-solid.ion-touched.ion-invalid .input-wrapper.input-wrapper {
+  border: 2px solid var(--ion-color-danger);
+}
+
+/* Light headers, also for pages that set color="primary" on the toolbar. */
+ion-header ion-toolbar,
+ion-header ion-toolbar.ion-color {
+  --ion-color-base: #fff;
+  --ion-color-contrast: #14171c;
+  --background: #fff;
+  --color: #14171c;
 }
 
 ion-toolbar ion-title {
@@ -122,29 +149,32 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+/* Soft block at the top of a screen. */
 .plate {
-  position: relative;
-  background: var(--ion-color-primary);
-  color: #fff;
-  padding: 28px 24px;
-}
-.plate::after {
-  content: '';
-  position: absolute;
-  inset: 8px;
-  border: 2px solid #fff;
-  border-radius: var(--radius);
-  pointer-events: none;
+  background: var(--field);
+  padding: 24px 20px 48px;
 }
 .plate h1 {
   margin: 0;
-  font-size: 36px;
-  line-height: 1.05;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
 .plate p {
   margin: 8px 0 0;
-  line-height: 1.4;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* White panel that slides over the block or map above it. */
+.sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: -26px;
+  background: #fff;
+  border-radius: 26px 26px 0 0;
+  box-shadow: 0 -8px 28px rgba(16, 20, 24, 0.12);
 }
 
 .page {

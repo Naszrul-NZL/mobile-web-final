@@ -4,7 +4,7 @@ copy('@ionic/core/dist/ionic', 'ionic');
 copy('@ionic/core/css/ionic.bundle.css', 'ionic/ionic.bundle.css');
 copy('leaflet/dist', 'leaflet');
 copy('chart.js/dist/chart.umd.min.js', 'chart.umd.min.js');
-for (const weight of [400, 600, 800]) {
-  copy(`@fontsource/overpass/files/overpass-latin-${weight}-normal.woff2`, `overpass/${weight}.woff2`);
+for (const weight of [500, 600, 800]) {
+  copy(`@fontsource/manrope/files/manrope-latin-${weight}-normal.woff2`, `manrope/${weight}.woff2`);
 }
-copy('@fontsource/overpass/LICENSE', 'overpass/LICENSE');
+copy('@fontsource/manrope/LICENSE', 'manrope/LICENSE');
