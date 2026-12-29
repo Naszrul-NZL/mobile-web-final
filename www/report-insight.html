@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Report advice - CampusFix</title>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@9.1.2/dist/ionic/ionic.esm.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@9.1.2/css/ionic.bundle.css">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    #insight ion-card { margin: 0; }
+    #insight h2 { font-size: 18px; margin: 0 0 12px; color: var(--ion-text-color); }
+    #insight p { font-size: 15px; line-height: 1.5; margin: 0; }
+    #report-title { font-size: 20px; margin: 0; overflow-wrap: anywhere; }
+    .score { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .score strong { font-size: 32px; color: var(--ion-text-color); }
+    .score ion-badge { font-size: 15px; padding: 8px 12px; }
+    ion-progress-bar { height: 8px; border-radius: 4px; margin-bottom: 12px; }
+    .weather { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .weather strong { display: block; font-size: 20px; color: var(--ion-text-color); }
+    .message { display: flex; align-items: center; gap: 8px; }
+    .message p { flex: 1; }
+    .small { font-size: 13px !important; margin-top: 12px !important; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body data-page="reports">
+  <ion-app>
+    <div class="ion-page">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-buttons slot="start">
+            <ion-button id="back" href="reports.html" aria-label="Back to report">
+              <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+          <ion-title>Report advice</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <div id="content" class="stack">
+          <!-- Loading and error messages for the report -->
+          <div id="message" class="message" role="status" hidden></div>
+
+          <div id="insight" class="stack" hidden>
+            <div>
+              <h1 id="report-title"></h1>
+              <p id="report-place" class="muted"></p>
+            </div>
+
+            <ion-card>
+              <ion-card-content>
+                <h2>Priority</h2>
+                <div class="score">
+                  <strong id="score"></strong>
+                  <ion-badge id="priority-label"></ion-badge>
+                </div>
+                <ion-progress-bar id="score-bar" aria-label="Priority score"></ion-progress-bar>
+                <p id="score-reason"></p>
+              </ion-card-content>
+            </ion-card>
+
+            <ion-card>
+              <ion-card-content>
+                <h2 id="weather-title">Weather at this location</h2>
+                <div id="weather" role="status"></div>
+                <p class="muted small">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
+              </ion-card-content>
+            </ion-card>
+
+            <div id="ai-area"></div>
+          </div>
+        </div>
+      </ion-content>
+      <ion-footer id="app-nav"></ion-footer>
+    </div>
+  </ion-app>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/pages/report-insight.js"></script>
+</body>
+</html>
