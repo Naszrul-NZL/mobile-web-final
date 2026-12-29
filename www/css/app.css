@@ -213,3 +213,8 @@ ion-tab-button.tab-selected::part(native) {
   padding: 48px 24px;
   color: var(--muted);
 }
+
+/* Flat headers: Ionic adds a shadow that cuts across the sign plate. */
+ion-header.header-md {
+  box-shadow: none;
+}
