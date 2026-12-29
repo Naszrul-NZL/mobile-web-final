@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Map - CampusFix</title>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@9.1.2/dist/ionic/ionic.esm.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@9.1.2/css/ionic.bundle.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    /* z-index keeps Leaflet's own layers inside the map box */
+    #map { height: 55vh; border-radius: var(--radius); position: relative; z-index: 0; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+    .legend span::before {
+      content: ''; display: inline-block; width: 12px; height: 12px;
+      border-radius: 50%; margin-right: 6px; background: var(--dot);
+    }
+    .message { display: flex; align-items: center; gap: 8px; }
+    .message p { flex: 1; margin: 0; }
+    #nearby ion-list { border-radius: var(--radius); }
+    #nearby h2 { font-size: 18px; margin: 0 0 8px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body data-page="map">
+  <ion-app>
+    <div class="ion-page">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>Problems map</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <div id="content" class="stack">
+          <!-- Loading, empty and error messages for the reports -->
+          <div id="reports-message" class="message" role="status" hidden></div>
+
+          <div id="map"></div>
+
+          <div class="legend" aria-label="Marker colours show severity">
+            <span style="--dot: #2563eb">Low</span>
+            <span style="--dot: #d97706">Medium</span>
+            <span style="--dot: #dc2626">High</span>
+          </div>
+
+          <ion-button id="near-me" expand="block">
+            <ion-icon slot="start" name="locate-outline" aria-hidden="true"></ion-icon>
+            Problems near me
+          </ion-button>
+
+          <!-- Location denied, turned off or not found -->
+          <div id="location-message" class="message" role="status" hidden></div>
+
+          <div id="nearby" hidden></div>
+        </div>
+      </ion-content>
+      <ion-footer id="app-nav"></ion-footer>
+    </div>
+  </ion-app>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/device-location.js"></script>
+  <script src="js/pages/map.js"></script>
+</body>
+</html>
