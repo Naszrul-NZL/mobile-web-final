@@ -60,11 +60,12 @@
     if (chart) chart.destroy();
     chart = null;
 
-    // Chart.js comes from the internet. If it did not load, the list still shows the numbers.
+    // If Chart.js did not load, the list still shows the numbers.
     const canvas = document.getElementById('chart');
     canvas.parentElement.hidden = !window.Chart;
     if (!window.Chart || rows.length === 0) return;
 
+    Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
     chart = new Chart(canvas, {
       type: 'bar',
       data: {
@@ -72,7 +73,7 @@
         datasets: [{
           label: 'Reports',
           data: rows.map((row) => row.count),
-          backgroundColor: '#0f766e',
+          backgroundColor: '#14171c',
           borderRadius: 4,
           maxBarThickness: 20,
         }],
@@ -82,7 +83,7 @@
         maintainAspectRatio: false,  // fill the fixed-height box instead
         plugins: { legend: { display: false } },
         scales: {
-          x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#e3e9e8' } },
+          x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#d5d9df' } },
           y: { grid: { display: false } },
         },
       },

@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dashboard - CampusFix</title>
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core@9.1.2/dist/ionic/ionic.esm.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core@9.1.2/css/ionic.bundle.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"></script>
+  <script type="module" src="vendor/ionic/ionic.esm.js"></script>
+  <link rel="stylesheet" href="vendor/ionic/ionic.bundle.css">
+  <script src="vendor/chart.umd.min.js"></script>
   <link rel="stylesheet" href="css/app.css">
   <style>
     #summary ion-card { margin: 0; }
     #health { font-size: 17px; }
     .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .numbers ion-card-content { padding: 14px; }
-    .numbers strong { display: block; font-size: 28px; line-height: 1.2; color: var(--ion-text-color); }
-    .panel h2 { font-size: 18px; margin: 0 0 12px; color: var(--ion-text-color); }
+    .numbers strong { display: block; font-size: 28px; font-weight: 800; line-height: 1.2; color: var(--ion-text-color); }
+    .panel h2 { font-size: 18px; font-weight: 800; margin: 0 0 12px; color: var(--ion-text-color); }
     .chart-box { position: relative; height: 240px; }
     .counts { list-style: none; margin: 16px 0 0; padding: 0; }
-    .counts li { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #e3e9e8; }
+    .counts li { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); }
     .message { display: flex; align-items: center; gap: 8px; }
     .message p { flex: 1; margin: 0; }
     [hidden] { display: none !important; }
