@@ -57,6 +57,8 @@ Demo accounts for a local setup: `demo@campusfix.test` and `aina@campusfix.test`
 ## Build the APK from source
 
 You need Node.js 24 or newer, the Android SDK and JDK 21 or newer.
+Set the `ANDROID_HOME` environment variable to the SDK folder, or put `sdk.dir=<SDK folder>` in `android/local.properties`.
+On Windows, use `gradlew.bat` in place of `./gradlew`.
 
 ```bash
 npm install
