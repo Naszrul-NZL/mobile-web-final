@@ -21,6 +21,8 @@
     .message { display: flex; align-items: center; gap: 8px; }
     .message p { flex: 1; }
     .small { font-size: 13px !important; margin-top: 12px !important; }
+    #ai-result { margin-top: 12px; }
+    #ai-text { white-space: pre-line; overflow-wrap: anywhere; color: var(--ion-text-color); }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -68,7 +70,14 @@
               </ion-card-content>
             </ion-card>
 
-            <div id="ai-area"></div>
+            <ion-card id="ai-area">
+              <ion-card-content>
+                <h2>AI advice</h2>
+                <ion-button id="ask-ai" expand="block">What should I do next?</ion-button>
+                <div id="ai-result" role="status" hidden></div>
+                <p class="muted small">AI suggestion. It can be wrong. In an emergency, contact campus security.</p>
+              </ion-card-content>
+            </ion-card>
           </div>
         </div>
       </ion-content>
