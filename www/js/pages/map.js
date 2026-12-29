@@ -25,11 +25,11 @@
     }
   }
 
-  // Leaflet comes from the internet, so it is missing when the phone is offline.
+  // Stop here with a message if the map library did not load.
   if (!window.L) {
     document.getElementById('map').hidden = true;
     nearMeButton.disabled = true;
-    showMessage(reportsMessage, 'The map could not load. Check your connection.', () => location.reload());
+    showMessage(reportsMessage, 'The map could not load. Please try again.', () => location.reload());
     return;
   }
 
@@ -116,13 +116,13 @@
     const position = [here.latitude, here.longitude];
     userLayer.clearLayers();
     // The pale circle shows how accurate the phone thinks the position is
-    L.circle(position, { radius: here.accuracy, color: '#0f766e', weight: 1, fillOpacity: 0.1, interactive: false })
+    L.circle(position, { radius: here.accuracy, color: '#14171c', weight: 1, fillOpacity: 0.1, interactive: false })
       .addTo(userLayer);
     L.marker(position, {
       alt: 'You are here',
       icon: L.divIcon({
         className: '',
-        html: '<div style="width:18px;height:18px;border-radius:5px;background:#0f766e;border:3px solid #fff;box-shadow:0 0 4px #000"></div>',
+        html: '<div style="width:18px;height:18px;border-radius:5px;background:#14171c;border:3px solid #fff;box-shadow:0 0 4px #000"></div>',
         iconSize: [18, 18],
       }),
     }).bindPopup('You are here').addTo(userLayer);
