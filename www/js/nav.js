@@ -4,6 +4,16 @@
 (function () {
   const isPublic = document.body.hasAttribute('data-public');
 
+  // Android Back button. Ionic takes the press, and with no Ionic router we move back ourselves.
+  // Priority -1 lets an open alert or menu close first.
+  document.addEventListener('ionBackButton', (event) => {
+    event.detail.register(-1, () => {
+      const canGoBack = window.navigation ? window.navigation.canGoBack : history.length > 1;
+      if (canGoBack) history.back();
+      else window.Capacitor.Plugins.App.exitApp();
+    });
+  });
+
   // In the browser you may open pages without logging in while developing
   // (the server still decides, using dev_user_id in your local config.php).
   if (!isPublic && !Session.id && IS_NATIVE) {
