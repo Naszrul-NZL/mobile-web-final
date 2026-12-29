@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Profile - CampusFix</title>
+  <script type="module" src="vendor/ionic/ionic.esm.js"></script>
+  <link rel="stylesheet" href="vendor/ionic/ionic.bundle.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/account.css">
+  <style>
+    .about-text {
+      margin: 0;
+      line-height: 1.5;
+    }
+    #logout-btn {
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body data-page="profile">
+  <ion-app>
+    <div class="ion-page">
+      <ion-content>
+        <div class="screen">
+        <div class="hero">
+          <div id="campus-map" aria-hidden="true"></div>
+        </div>
+
+        <div class="page sheet">
+          <h1 class="sheet-title" id="profile-name">Loading...</h1>
+          <p class="sheet-lead muted" id="profile-email"></p>
+
+          <h2>About CampusFix</h2>
+          <p class="about-text muted">
+            CampusFix helps students report and track campus facility issues such as broken lights,
+            leaks, and network problems. Built with Ionic, Leaflet, OpenStreetMap, Chart.js, and
+            Open-Meteo.
+          </p>
+
+          <ion-button id="logout-btn" color="danger" fill="outline" expand="block">
+            <ion-icon name="log-out-outline" slot="start" aria-hidden="true"></ion-icon>
+            Log out
+          </ion-button>
+        </div>
+        </div>
+      </ion-content>
+      <ion-footer id="app-nav"></ion-footer>
+    </div>
+  </ion-app>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/pages/campus-map.js"></script>
+  <script src="js/pages/profile.js"></script>
+</body>
+</html>
