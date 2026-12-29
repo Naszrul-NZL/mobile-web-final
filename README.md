@@ -94,3 +94,7 @@ Ionic, Capacitor, Leaflet, OpenStreetMap, Chart.js, Open-Meteo, Manrope font (SI
 ## Test account
 
 Provided in the submission ZIP.
+
+## Changes
+
+Do not push to `main`. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
