@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Report form - CampusFix</title>
+  <script type="module" src="vendor/ionic/ionic.esm.js"></script>
+  <link rel="stylesheet" href="vendor/ionic/ionic.bundle.css">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    /* app.css styles ion-input and ion-select. Give ion-textarea the same box. */
+    ion-textarea.textarea-fill-solid.textarea-fill-solid {
+      --background: var(--field);
+      --border-color: var(--field-line);
+      --border-radius: var(--radius);
+      --highlight-height: 0;
+      --padding-start: 16px;
+      --padding-end: 12px;
+    }
+    ion-textarea.textarea-fill-solid.textarea-fill-solid .textarea-wrapper.textarea-wrapper {
+      border: 1px solid var(--field-line);
+      border-radius: var(--radius);
+    }
+    ion-textarea.textarea-fill-solid.textarea-fill-solid.has-focus .textarea-wrapper.textarea-wrapper {
+      border: 2px solid var(--ion-color-primary);
+    }
+    ion-textarea.textarea-fill-solid.textarea-fill-solid.ion-touched.ion-invalid .textarea-wrapper.textarea-wrapper {
+      border: 2px solid var(--ion-color-danger);
+    }
+    #report-form h2 { font-size: 18px; margin: 0 0 4px; }
+    #report-form p { margin: 0; }
+    #report-form ion-button { margin: 0; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .message { display: flex; align-items: center; gap: 8px; }
+    .message p { flex: 1; margin: 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body data-page="reports">
+  <ion-app>
+    <div class="ion-page">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title id="page-title">New report</ion-title>
+          <ion-buttons slot="end">
+            <ion-button id="cancel" href="reports.html">Cancel</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <!-- Loading and error messages when editing -->
+        <div id="message" class="message" role="status" hidden></div>
+
+        <!-- Each field has the same id as its API field, so server errors find their field -->
+        <form id="report-form" class="stack" novalidate>
+          <ion-input id="title" label="Title" label-placement="stacked" fill="solid"
+                     counter="true" maxlength="120" autocapitalize="sentences"></ion-input>
+          <ion-textarea id="description" label="What is wrong?" label-placement="stacked" fill="solid"
+                        auto-grow="true" rows="3" counter="true" maxlength="1000" autocapitalize="sentences"></ion-textarea>
+          <ion-select id="category" label="Category" label-placement="stacked" fill="solid"
+                      interface="popover" placeholder="Choose one">
+            <ion-select-option value="electrical">Electrical</ion-select-option>
+            <ion-select-option value="plumbing">Plumbing</ion-select-option>
+            <ion-select-option value="furniture">Furniture</ion-select-option>
+            <ion-select-option value="network">Network</ion-select-option>
+            <ion-select-option value="cleanliness">Cleanliness</ion-select-option>
+            <ion-select-option value="other">Other</ion-select-option>
+          </ion-select>
+          <ion-select id="severity" label="Severity" label-placement="stacked" fill="solid"
+                      interface="popover" placeholder="Choose one">
+            <ion-select-option value="low">Low</ion-select-option>
+            <ion-select-option value="medium">Medium</ion-select-option>
+            <ion-select-option value="high">High</ion-select-option>
+          </ion-select>
+          <ion-input id="building" label="Building" label-placement="stacked" fill="solid"
+                     maxlength="120" autocapitalize="words"></ion-input>
+          <ion-select id="status" label="Status" label-placement="stacked" fill="solid"
+                      interface="popover" hidden>
+            <ion-select-option value="pending">Pending</ion-select-option>
+            <ion-select-option value="in_progress">In progress</ion-select-option>
+            <ion-select-option value="resolved">Resolved</ion-select-option>
+          </ion-select>
+
+          <div id="photo-area"></div>
+
+          <section id="location-area" hidden>
+            <h2>Location (optional)</h2>
+            <p id="coords" class="muted" role="status">No location added</p>
+            <div class="buttons">
+              <ion-button id="use-location" type="button" fill="outline">
+                <ion-icon slot="start" name="locate-outline" aria-hidden="true"></ion-icon>
+                Use my location
+              </ion-button>
+              <ion-button id="remove-location" type="button" fill="clear" color="danger" hidden>Remove location</ion-button>
+            </div>
+          </section>
+
+          <ion-button id="save" type="submit" expand="block">Save report</ion-button>
+        </form>
+      </ion-content>
+      <ion-footer id="app-nav"></ion-footer>
+    </div>
+  </ion-app>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/device-location.js"></script>
+  <script src="js/pages/report-form.js"></script>
+</body>
+</html>
