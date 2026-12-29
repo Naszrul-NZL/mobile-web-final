@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashboard - CampusFix</title>
+  <script type="module" src="vendor/ionic/ionic.esm.js"></script>
+  <link rel="stylesheet" href="vendor/ionic/ionic.bundle.css">
+  <script src="vendor/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    #summary ion-card { margin: 0; }
+    #health { font-size: 17px; }
+    .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .numbers ion-card-content { padding: 14px; }
+    .numbers strong { display: block; font-size: 28px; font-weight: 800; line-height: 1.2; color: var(--ion-text-color); }
+    .panel h2 { font-size: 18px; font-weight: 800; margin: 0 0 12px; color: var(--ion-text-color); }
+    .chart-box { position: relative; height: 240px; }
+    .counts { list-style: none; margin: 16px 0 0; padding: 0; }
+    .counts li { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); }
+    .message { display: flex; align-items: center; gap: 8px; }
+    .message p { flex: 1; margin: 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body data-page="dashboard">
+  <ion-app>
+    <div class="ion-page">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>Dashboard</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <ion-refresher id="refresher" slot="fixed">
+          <ion-refresher-content></ion-refresher-content>
+        </ion-refresher>
+
+        <div id="content" class="stack">
+          <!-- Loading and error messages -->
+          <div id="message" class="message" role="status" hidden></div>
+
+          <div id="summary" class="stack" hidden>
+            <ion-card id="health-card">
+              <ion-card-content id="health"></ion-card-content>
+            </ion-card>
+
+            <div id="numbers" class="numbers"></div>
+
+            <ion-card id="category-card" class="panel">
+              <ion-card-content>
+                <h2>Reports by category</h2>
+                <!-- The list below has the same numbers, so screen readers can skip the chart -->
+                <div class="chart-box"><canvas id="chart" aria-hidden="true"></canvas></div>
+                <ul id="counts" class="counts"></ul>
+              </ion-card-content>
+            </ion-card>
+          </div>
+        </div>
+      </ion-content>
+      <ion-footer id="app-nav"></ion-footer>
+    </div>
+  </ion-app>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>
