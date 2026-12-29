@@ -1,23 +1,215 @@
-/* Shared look. Use these variables and classes instead of new colours or spacing. */
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../vendor/overpass/400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../vendor/overpass/600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('../vendor/overpass/800.woff2') format('woff2');
+}
+
 :root {
-  --ion-color-primary: #0f766e;
-  --ion-color-primary-rgb: 15, 118, 110;
+  --ion-font-family: 'Overpass', system-ui, sans-serif;
+
+  --ion-color-primary: #0b4a8f;
+  --ion-color-primary-rgb: 11, 74, 143;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #0d685f;
-  --ion-color-primary-tint: #278a81;
-  --ion-background-color: #f5f7f7;
+  --ion-color-primary-shade: #0a417e;
+  --ion-color-primary-tint: #235c9a;
+
+  --ion-color-success: #146c43;
+  --ion-color-success-rgb: 20, 108, 67;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #125f3b;
+  --ion-color-success-tint: #2c7b56;
+
+  --ion-color-warning: #ffc61a;
+  --ion-color-warning-rgb: 255, 198, 26;
+  --ion-color-warning-contrast: #14202b;
+  --ion-color-warning-contrast-rgb: 20, 32, 43;
+  --ion-color-warning-shade: #e0ae17;
+  --ion-color-warning-tint: #ffcc31;
+
+  --ion-color-danger: #b3261e;
+  --ion-color-danger-rgb: 179, 38, 30;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #9e211a;
+  --ion-color-danger-tint: #bb3c35;
+
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
   --ion-item-background: #ffffff;
   --ion-card-background: #ffffff;
-  --ion-text-color: #1c2b2a;
-  --ion-font-family: system-ui, Roboto, 'Segoe UI', sans-serif;
+  --ion-text-color: #14202b;
+  --ion-text-color-rgb: 20, 32, 43;
+
+  --line: #c9d2dc;
+  --muted: #4a5a6a;
   --space: 16px;
-  --radius: 14px;
+  --radius: 8px;
 }
-ion-card { border-radius: var(--radius); margin: var(--space); }
-ion-button { min-height: 48px; }
-ion-item { --min-height: 52px; }
-.stack { display: flex; flex-direction: column; gap: var(--space); }
-.muted { color: #5b6b6a; }
-.photo { width: 100%; max-height: 280px; object-fit: cover; border-radius: var(--radius); }
-.empty { text-align: center; padding: 48px 24px; color: #5b6b6a; }
+
+::selection {
+  background: var(--ion-color-warning);
+  color: var(--ion-text-color);
+}
+
+ion-input,
+ion-textarea,
+input,
+textarea {
+  caret-color: var(--ion-color-primary);
+}
+
+ion-card {
+  border: 1px solid var(--line);
+  box-shadow: none;
+  border-radius: var(--radius);
+  margin: var(--space);
+}
+
+ion-button {
+  min-height: 52px;
+  --border-radius: var(--radius);
+  --box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+ion-item {
+  --min-height: 52px;
+}
+
+ion-input.input-fill-outline.input-fill-outline,
+ion-select.select-fill-outline {
+  --border-radius: var(--radius);
+  --border-color: #7b8a9a;
+}
+
+ion-toolbar ion-title {
+  font-weight: 800;
+}
+
+h1, h2 {
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--ion-color-primary);
+  font-weight: 600;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+.plate {
+  position: relative;
+  background: var(--ion-color-primary);
+  color: #fff;
+  padding: 28px 24px;
+}
+.plate::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px solid #fff;
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+.plate h1 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.plate p {
+  margin: 8px 0 0;
+  line-height: 1.4;
+}
+
+.page {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 24px 20px 32px;
+}
+.page h2 {
+  font-size: 20px;
+  margin: 24px 0 12px;
+}
+.page h2:first-child {
+  margin-top: 0;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 16px;
+}
+.links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+ion-tab-bar {
+  border-top: 1px solid var(--line);
+  --background: #fff;
+  height: 64px;
+}
+ion-tab-button {
+  --color: var(--muted);
+  --color-selected: #fff;
+  font-weight: 600;
+}
+ion-tab-button::part(native) {
+  margin: 6px 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 12px);
+  border-radius: var(--radius);
+}
+ion-tab-button.tab-selected::part(native) {
+  background: var(--ion-color-primary);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+}
+.muted {
+  color: var(--muted);
+}
+.photo {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--muted);
+}
