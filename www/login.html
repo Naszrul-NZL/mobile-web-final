@@ -8,96 +8,21 @@
   <link rel="stylesheet" href="vendor/ionic/ionic.bundle.css">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <style>
-    /* The map takes all the height that the form does not use. */
-    .login {
-      display: flex;
-      flex-direction: column;
-      min-height: 100%;
-    }
-    .login .sheet {
-      width: 100%;
-    }
-    .hero {
-      position: relative;
-      flex: 1 0 170px;
-      isolation: isolate;
-    }
-    #campus-map {
-      position: absolute;
-      inset: 0;
-      background: #e8e6df;
-    }
-    .map-note {
-      position: absolute;
-      z-index: 500;
-      top: calc(10px + env(safe-area-inset-top));
-      left: 10px;
-      margin: 0;
-      padding: 4px 10px;
-      border-radius: 99px;
-      background: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    /* Keep the OpenStreetMap credit above the sheet. */
-    #campus-map .leaflet-bottom {
-      bottom: 26px;
-    }
-    .pin svg {
-      display: block;
-      overflow: visible;
-      filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3));
-    }
-    .pin.drop svg {
-      animation: drop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
-      animation-delay: inherit;
-    }
-    .pin.pulse::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -6px;
-      width: 30px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px solid var(--ion-color-danger);
-      opacity: 0;
-      animation: ping 1s ease-out 2;
-      animation-delay: inherit;
-    }
-    @keyframes drop {
-      from { opacity: 0; transform: translateY(-46px); }
-    }
-    @keyframes ping {
-      from { opacity: 0.9; transform: scale(0.5); }
-      to { opacity: 0; transform: scale(3); }
-    }
-    .login-title {
-      margin: 0;
-      font-size: 32px;
-      letter-spacing: -0.03em;
-    }
-    .login-lead {
-      margin: 4px 0 16px;
-      line-height: 1.45;
-    }
-  </style>
+  <link rel="stylesheet" href="css/account.css">
 </head>
 <body data-page="login" data-public>
   <ion-app>
     <div class="ion-page">
       <ion-content>
-        <div class="login">
+        <div class="screen">
         <div class="hero">
-          <div id="campus-map" aria-hidden="true"></div>
+          <div id="campus-map" data-pins aria-hidden="true"></div>
           <p class="map-note" id="map-note" hidden>Example reports</p>
         </div>
 
         <div class="page sheet">
-          <h1 class="login-title">CampusFix</h1>
-          <p class="login-lead muted">Report a broken thing on campus and follow the repair.</p>
+          <h1 class="sheet-title">CampusFix</h1>
+          <p class="sheet-lead muted">Report a broken thing on campus and follow the repair.</p>
           <form id="login-form" class="stack" novalidate>
             <ion-input id="email" type="email" label="Email" label-placement="stacked"
                        fill="solid" autocomplete="email" inputmode="email"></ion-input>
@@ -124,6 +49,6 @@
   <script src="js/nav.js"></script>
   <script src="js/pages/login.js"></script>
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/pages/login-map.js"></script>
+  <script src="js/pages/campus-map.js"></script>
 </body>
 </html>

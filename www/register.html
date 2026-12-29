@@ -7,22 +7,23 @@
   <script type="module" src="vendor/ionic/ionic.esm.js"></script>
   <link rel="stylesheet" href="vendor/ionic/ionic.bundle.css">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/account.css">
 </head>
 <body data-page="register" data-public>
   <ion-app>
     <div class="ion-page">
-      <ion-header>
-        <ion-toolbar color="primary">
-          <ion-buttons slot="start">
-            <ion-button href="login.html" aria-label="Back to log in">
-              <ion-icon slot="icon-only" name="arrow-back-outline" aria-hidden="true"></ion-icon>
-            </ion-button>
-          </ion-buttons>
-          <ion-title role="heading" aria-level="1">Create account</ion-title>
-        </ion-toolbar>
-      </ion-header>
       <ion-content>
-        <div class="page">
+        <div class="screen" style="--hero-min: 130px">
+        <div class="hero">
+          <div id="campus-map" aria-hidden="true"></div>
+          <ion-button class="hero-back" href="login.html" color="light" aria-label="Back to log in">
+            <ion-icon slot="icon-only" name="arrow-back-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </div>
+
+        <div class="page sheet">
+          <h1 class="sheet-title">Create account</h1>
           <form id="register-form" class="stack" novalidate>
             <h2>Your account</h2>
             <ion-input id="full_name" type="text" label="Full name" label-placement="stacked"
@@ -53,6 +54,7 @@
             <a href="login.html">Already have an account? Log in</a>
           </div>
         </div>
+        </div>
       </ion-content>
     </div>
   </ion-app>
@@ -61,6 +63,8 @@
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/nav.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/pages/campus-map.js"></script>
   <script src="js/pages/register.js"></script>
 </body>
 </html>

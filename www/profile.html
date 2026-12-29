@@ -7,6 +7,8 @@
   <script type="module" src="vendor/ionic/ionic.esm.js"></script>
   <link rel="stylesheet" href="vendor/ionic/ionic.bundle.css">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/account.css">
   <style>
     .about-text {
       margin: 0;
@@ -20,18 +22,16 @@
 <body data-page="profile">
   <ion-app>
     <div class="ion-page">
-      <ion-header>
-        <ion-toolbar color="primary">
-          <ion-title>Profile</ion-title>
-        </ion-toolbar>
-      </ion-header>
       <ion-content>
-        <header class="plate">
-          <h1 id="profile-name">Loading...</h1>
-          <p id="profile-email"></p>
-        </header>
+        <div class="screen">
+        <div class="hero">
+          <div id="campus-map" aria-hidden="true"></div>
+        </div>
 
         <div class="page sheet">
+          <h1 class="sheet-title" id="profile-name">Loading...</h1>
+          <p class="sheet-lead muted" id="profile-email"></p>
+
           <h2>About CampusFix</h2>
           <p class="about-text muted">
             CampusFix helps students report and track campus facility issues such as broken lights,
@@ -44,6 +44,7 @@
             Log out
           </ion-button>
         </div>
+        </div>
       </ion-content>
       <ion-footer id="app-nav"></ion-footer>
     </div>
@@ -53,6 +54,8 @@
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/nav.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/pages/campus-map.js"></script>
   <script src="js/pages/profile.js"></script>
 </body>
 </html>

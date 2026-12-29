@@ -1,0 +1,89 @@
+/* Account screens: a campus map with the form on a sheet below it. */
+/* The map takes all the height that the form does not use. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.screen .sheet {
+  width: 100%;
+}
+.hero {
+  position: relative;
+  flex: 1 0 var(--hero-min, 170px);
+  isolation: isolate;
+}
+#campus-map {
+  position: absolute;
+  inset: 0;
+  background: #e8e6df;
+}
+.map-note {
+  position: absolute;
+  z-index: 500;
+  top: calc(10px + env(safe-area-inset-top));
+  left: 10px;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+/* Keep the OpenStreetMap credit above the sheet. */
+#campus-map .leaflet-bottom {
+  bottom: 26px;
+}
+.pin svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3));
+}
+.pin.drop svg {
+  animation: drop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation-delay: inherit;
+}
+.pin.pulse::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 30px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--ion-color-danger);
+  opacity: 0;
+  animation: ping 1s ease-out 2;
+  animation-delay: inherit;
+}
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-46px); }
+}
+@keyframes ping {
+  from { opacity: 0.9; transform: scale(0.5); }
+  to { opacity: 0; transform: scale(3); }
+}
+.sheet-title {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -0.03em;
+}
+.sheet-lead {
+  margin: 4px 0 16px;
+  line-height: 1.45;
+}
+
+.hero-back {
+  position: absolute;
+  z-index: 500;
+  top: calc(8px + env(safe-area-inset-top));
+  left: 8px;
+  margin: 0;
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  --border-radius: 50%;
+  --padding-start: 0;
+  --padding-end: 0;
+}

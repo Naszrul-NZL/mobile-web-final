@@ -1,4 +1,5 @@
-// The campus map above the login form. It is decoration only, so the form never waits for it.
+// The campus map on the account screens. It is decoration only, so no form waits for it.
+// The login screen marks its map with data-pins: it gets the zoom and the example pins.
 (function () {
   if (!window.L) return;
 
@@ -9,14 +10,15 @@
     { x: 49, y: 25, colour: '#e59a00', delay: 2.0 },
     { x: -15, y: 60, colour: '#178a52', delay: 2.3 },
   ];
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const box = document.getElementById('campus-map');
+  const withPins = box.hasAttribute('data-pins');
+  const still = !withPins || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   async function show() {
     // Wait until Ionic has laid out the page, or Leaflet measures the wrong size.
     await customElements.whenDefined('ion-content');
     await document.querySelector('ion-content').componentOnReady();
 
-    const box = document.getElementById('campus-map');
     const map = L.map(box, {
       zoomControl: false, dragging: false, touchZoom: false, doubleClickZoom: false,
       scrollWheelZoom: false, boxZoom: false, keyboard: false,
@@ -32,7 +34,7 @@
     let started = false;
 
     function start() {
-      if (started || !hasTile) return; // Offline: keep a plain background with no pins.
+      if (!withPins || started || !hasTile) return; // Offline: keep a plain background with no pins.
       started = true;
       if (!still) map.flyTo(CAMPUS, 16, { duration: 2.4 });
       PINS.forEach(addPin);
