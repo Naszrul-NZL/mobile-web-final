@@ -1,4 +1,5 @@
-// Report advice screen: priority score from our PHP, and weather from Open-Meteo.
+// Report advice screen: priority score from our PHP, weather from Open-Meteo,
+// and AI advice that also comes through our PHP.
 (function () {
   const CAMPUS = { latitude: 6.4650, longitude: 100.5050 };
   const id = Number(UI.param('id')) || 0;
@@ -126,5 +127,26 @@
     return 'Weather is unlikely to make this worse today.';
   }
 
+  // ---- AI advice ----
+  // Only runs when tapped, to save the free quota
+  async function askAi() {
+    const box = $('ai-result');
+    $('ask-ai').disabled = true;
+    box.hidden = false;
+    box.className = 'message';
+    box.innerHTML = '<ion-spinner aria-hidden="true"></ion-spinner><p>Thinking about your report...</p>';
+    try {
+      const { advice } = await Api.post('insights/advice.php', { id });
+      box.className = '';
+      box.innerHTML = '<p id="ai-text"></p>';
+      $('ai-text').textContent = advice;   // textContent, so the reply can never run as HTML
+    } catch (error) {
+      showMessage(box, error.message, askAi);
+    } finally {
+      $('ask-ai').disabled = false;
+    }
+  }
+
+  $('ask-ai').addEventListener('click', askAi);
   load();
 })();
