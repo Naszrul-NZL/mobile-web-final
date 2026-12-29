@@ -87,3 +87,8 @@
   --padding-start: 0;
   --padding-end: 0;
 }
+
+.sheet-title + form,
+.sheet-title + section {
+  margin-top: 16px;
+}
