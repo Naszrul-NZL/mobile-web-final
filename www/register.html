@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Register - CampusFix</title>
+  <script type="module" src="vendor/ionic/ionic.esm.js"></script>
+  <link rel="stylesheet" href="vendor/ionic/ionic.bundle.css">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    .auth-wrap {
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .auth-card {
+      margin: 0;
+    }
+    .auth-links {
+      text-align: center;
+      margin-top: 20px;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+    .auth-links a {
+      color: var(--ion-color-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body data-page="register" data-public>
+  <ion-app>
+    <div class="ion-page">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-buttons slot="start">
+            <ion-button href="login.html" aria-label="Back to log in">
+              <ion-icon slot="icon-only" name="arrow-back-outline" aria-hidden="true"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+          <ion-title>Create account</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <main class="auth-wrap">
+          <ion-card class="auth-card">
+            <ion-card-content>
+              <form id="register-form" class="stack" novalidate>
+                <ion-input id="full_name" type="text" label="Full name" label-placement="stacked"
+                           fill="outline" autocomplete="name"></ion-input>
+                <ion-input id="email" type="email" label="Email" label-placement="stacked"
+                           fill="outline" autocomplete="email" inputmode="email"></ion-input>
+                <ion-input id="password" type="password" label="Password" label-placement="stacked"
+                           fill="outline" autocomplete="new-password">
+                  <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+                </ion-input>
+                <ion-input id="confirm_password" type="password" label="Confirm password" label-placement="stacked"
+                           fill="outline" autocomplete="new-password">
+                  <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+                </ion-input>
+                <ion-select id="security_question" label="Security question" label-placement="stacked"
+                            fill="outline" placeholder="Choose a question">
+                  <ion-select-option value="What is your favourite colour?">What is your favourite colour?</ion-select-option>
+                  <ion-select-option value="What was your first school?">What was your first school?</ion-select-option>
+                  <ion-select-option value="What is your favourite food?">What is your favourite food?</ion-select-option>
+                </ion-select>
+                <ion-input id="security_answer" type="text" label="Security answer" label-placement="stacked"
+                           fill="outline" autocomplete="off"></ion-input>
+                <ion-button id="submit" type="submit" expand="block">Register</ion-button>
+              </form>
+            </ion-card-content>
+          </ion-card>
+
+          <div class="auth-links">
+            <span class="muted">Already have an account? <a href="login.html">Log in</a></span>
+          </div>
+        </main>
+      </ion-content>
+    </div>
+  </ion-app>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/pages/register.js"></script>
+</body>
+</html>
