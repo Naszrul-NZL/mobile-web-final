@@ -8,42 +8,12 @@
   <link rel="stylesheet" href="vendor/ionic/ionic.bundle.css">
   <link rel="stylesheet" href="css/app.css">
   <style>
-    .profile-wrap {
-      max-width: 480px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .profile-card {
-      margin: 0;
-    }
-    .avatar-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .avatar-icon {
-      font-size: 48px;
-      color: var(--ion-color-primary);
-      flex-shrink: 0;
-    }
-    .user-info {
-      min-width: 0;
-    }
-    .user-info h2 {
-      margin: 0 0 2px;
-      font-size: 20px;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-    }
-    .user-info p {
-      margin: 0;
-      font-size: 14px;
-      overflow-wrap: anywhere;
-    }
     .about-text {
       margin: 0;
       line-height: 1.5;
-      font-size: 14px;
+    }
+    #logout-btn {
+      margin-top: 32px;
     }
   </style>
 </head>
@@ -55,37 +25,24 @@
           <ion-title>Profile</ion-title>
         </ion-toolbar>
       </ion-header>
-      <ion-content class="ion-padding">
-        <main class="profile-wrap stack">
-          <ion-card class="profile-card">
-            <ion-card-content>
-              <div class="avatar-row">
-                <ion-icon class="avatar-icon" name="person-circle-outline" aria-hidden="true"></ion-icon>
-                <div class="user-info">
-                  <h2 id="profile-name">Loading...</h2>
-                  <p id="profile-email" class="muted"></p>
-                </div>
-              </div>
-            </ion-card-content>
-          </ion-card>
+      <ion-content>
+        <header class="plate">
+          <h1 id="profile-name">Loading...</h1>
+          <p id="profile-email"></p>
+        </header>
+
+        <main class="page">
+          <h2>About CampusFix</h2>
+          <p class="about-text muted">
+            CampusFix helps students report and track campus facility issues such as broken lights,
+            leaks, and network problems. Built with Ionic, Leaflet, OpenStreetMap, Chart.js, and
+            Open-Meteo.
+          </p>
 
           <ion-button id="logout-btn" color="danger" fill="outline" expand="block">
             <ion-icon name="log-out-outline" slot="start" aria-hidden="true"></ion-icon>
             Log out
           </ion-button>
-
-          <ion-card class="profile-card">
-            <ion-card-header>
-              <ion-card-title>About CampusFix</ion-card-title>
-            </ion-card-header>
-            <ion-card-content>
-              <p class="about-text muted">
-                CampusFix helps students report and track campus facility issues such as broken lights,
-                leaks, and network problems. Built with Ionic, Leaflet, OpenStreetMap, Chart.js, and
-                Open-Meteo.
-              </p>
-            </ion-card-content>
-          </ion-card>
         </main>
       </ion-content>
       <ion-footer id="app-nav"></ion-footer>

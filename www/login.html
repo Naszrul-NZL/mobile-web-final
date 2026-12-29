@@ -8,76 +8,56 @@
   <link rel="stylesheet" href="vendor/ionic/ionic.bundle.css">
   <link rel="stylesheet" href="css/app.css">
   <style>
-    .auth-wrap {
-      max-width: 440px;
-      width: 100%;
-      margin: 0 auto;
-      padding-top: 24px;
-    }
     .brand {
-      text-align: center;
-      margin-bottom: 24px;
+      padding-top: calc(28px + env(safe-area-inset-top));
     }
-    .brand-icon {
-      font-size: 48px;
-      color: var(--ion-color-primary);
+    .directory {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16px;
     }
-    .brand h1 {
-      margin: 8px 0 4px;
-      font-size: 28px;
-      font-weight: 700;
-    }
-    .brand p {
-      margin: 0;
-      font-size: 15px;
-    }
-    .auth-card {
-      margin: 0;
-    }
-    .auth-links {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin-top: 20px;
-      text-align: center;
-      font-size: 15px;
-    }
-    .auth-links a {
-      color: var(--ion-color-primary);
-      text-decoration: none;
+    .directory li {
+      border-top: 1px solid rgba(255, 255, 255, 0.5);
+      padding: 7px 0;
       font-weight: 600;
+      font-size: 14px;
     }
   </style>
 </head>
 <body data-page="login" data-public>
   <ion-app>
     <div class="ion-page">
-      <ion-content class="ion-padding">
-        <main class="auth-wrap">
-          <div class="brand">
-            <ion-icon class="brand-icon" name="construct-outline" aria-hidden="true"></ion-icon>
-            <h1>CampusFix</h1>
-            <p class="muted">Report and track campus facility problems.</p>
-          </div>
+      <ion-content>
+        <header class="plate brand">
+          <h1>CampusFix</h1>
+          <p>Report a broken thing on campus and follow the repair.</p>
+          <ul class="directory" aria-label="What you can report">
+            <li>Electrical</li>
+            <li>Plumbing</li>
+            <li>Furniture</li>
+            <li>Network</li>
+            <li>Cleanliness</li>
+            <li>Other</li>
+          </ul>
+        </header>
 
-          <ion-card class="auth-card">
-            <ion-card-content>
-              <form id="login-form" class="stack" novalidate>
-                <ion-input id="email" type="email" label="Email" label-placement="stacked"
-                           fill="outline" autocomplete="email" inputmode="email"></ion-input>
-                <ion-input id="password" type="password" label="Password" label-placement="stacked"
-                           fill="outline" autocomplete="current-password">
-                  <ion-input-password-toggle slot="end"></ion-input-password-toggle>
-                </ion-input>
-                <ion-button id="submit" type="submit" expand="block">Log in</ion-button>
-              </form>
-            </ion-card-content>
-          </ion-card>
+        <main class="page">
+          <form id="login-form" class="stack" novalidate>
+            <ion-input id="email" type="email" label="Email" label-placement="stacked"
+                       fill="outline" autocomplete="email" inputmode="email"></ion-input>
+            <ion-input id="password" type="password" label="Password" label-placement="stacked"
+                       fill="outline" autocomplete="current-password">
+              <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+            </ion-input>
+            <ion-button id="submit" type="submit" expand="block">Log in</ion-button>
+          </form>
 
-          <div class="auth-links">
+          <div class="links">
             <a href="forgot.html">Forgot password?</a>
-            <span class="muted">New here? <a href="register.html">Create an account</a></span>
+            <a href="register.html">Create an account</a>
           </div>
         </main>
       </ion-content>
