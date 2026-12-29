@@ -41,8 +41,9 @@
   }).addTo(map);
   const reportLayer = L.layerGroup().addTo(map);
   const userLayer = L.layerGroup().addTo(map);
-  // Ionic may resize the page after Leaflet has measured it
-  setTimeout(() => map.invalidateSize(), 300);
+  // Ionic resizes the page while it loads. Tell Leaflet each time the map box changes size,
+  // otherwise part of the map stays grey.
+  new ResizeObserver(() => map.invalidateSize()).observe(document.getElementById('map'));
 
   // ---- Reports ----
   async function loadReports() {
@@ -83,9 +84,13 @@
   }
 
   // map.html?id=5 opens the map on report 5
-  function openReportFromAddress() {
+  async function openReportFromAddress() {
     const id = UI.param('id');
     if (!id) return;
+    // Wait until Ionic has laid out the page, or the map centres on the wrong place
+    await customElements.whenDefined('ion-content');
+    await document.querySelector('ion-content').componentOnReady();
+    map.invalidateSize();
     if (markers[id]) openReport(id);
     else UI.toast('This report has no location on the map.', 'warning');
   }
