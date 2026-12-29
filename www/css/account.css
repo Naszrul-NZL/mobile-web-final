@@ -92,3 +92,8 @@
 .sheet-title ~ section {
   margin-top: 16px;
 }
+
+/* Ionic draws the eye button 40 px wide in shadow DOM. Zoom makes the target 44 px. */
+ion-input-password-toggle {
+  zoom: 1.1;
+}
