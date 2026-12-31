@@ -61,6 +61,8 @@ function db(): PDO
                 PDO::ATTR_EMULATE_PREPARES => false,
             ]
         );
+        // The app shows these times as they are, so use Malaysia time on any server.
+        $pdo->exec("SET time_zone = '+08:00'");
     }
     return $pdo;
 }

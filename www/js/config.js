@@ -1,5 +1,5 @@
-// The live HTTPS address of backend/api. Filled in once the backend is deployed (M1-4).
-const LIVE_API_BASE = 'https://CHANGE-ME.example/backend/api';
+// The live HTTPS address of backend/api (M1-4).
+const LIVE_API_BASE = 'https://mobilewebprog.alwaysdata.net/campusfix/backend/api';
 
 const IS_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 
