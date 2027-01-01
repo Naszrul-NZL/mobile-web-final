@@ -10,10 +10,8 @@ CampusFix is an Android app for UUM students. Students report broken things on c
 
 ## Backend URL
 
-Not online yet. Fill this in after hosting (M1-4).
-
-- API: `[LIVE URL]/backend/api`
-- Health check: `[LIVE URL]/backend/api/system/health.php`
+- API: `https://mobilewebprog.alwaysdata.net/campusfix/backend/api`
+- Health check: `https://mobilewebprog.alwaysdata.net/campusfix/backend/api/system/health.php`
 
 ## Endpoints
 
